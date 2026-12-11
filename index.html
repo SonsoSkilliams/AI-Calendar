@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Week priozatation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <!-- <h1>My Week</h1> -->
+    <p>
+      <span id="week-range"></span>
+      <span id="unsaved-badge" class="unsaved-badge" hidden>&#9679; Unsaved changes</span>
+    </p>
+  </header>
+
+  <!-- Move between weeks, and open the add event form -->
+  <section class="week-nav">
+    <button type="button" id="prev-week">&lsaquo; Previous</button>
+    <button type="button" id="this-week">This week</button>
+    <button type="button" id="next-week">Next &rsaquo;</button>
+    <button type="button" id="add-button">+ Add event</button>
+    <p id="form-message" class="form-message" aria-live="polite"></p>
+  </section>
+
+  <!-- Add / edit event form (hidden until you click Add event or Edit) -->
+  <section id="add-event-section" class="add-event" hidden>
+    <h2 id="form-heading">Add event</h2>
+    <form id="event-form">
+      <label>
+        Title
+        <input type="text" id="event-title" required>
+      </label>
+
+      <label>
+        Date
+        <input type="date" id="event-date" required>
+      </label>
+
+      <label>
+        Start
+        <input type="time" id="event-time" required>
+      </label>
+
+      <label>
+        End (optional)
+        <input type="time" id="event-end">
+      </label>
+
+      <label>
+        Repeat
+        <select id="event-repeat">
+          <option value="none">Does not repeat</option>
+          <option value="daily">Every day</option>
+          <option value="weekly">Every week</option>
+          <option value="monthly">Every month</option>
+        </select>
+        <small>Choose “Does not repeat” to keep this as a single event.</small>
+      </label>
+
+      <label>
+        Color
+        <select id="event-color">
+          <option value="#2f5bea">Blue</option>
+          <option value="#1f9d6b">Green</option>
+          <option value="#e07b1f">Orange</option>
+          <option value="#8a4fd6">Purple</option>
+          <option value="#d6457a">Pink</option>
+          <option value="#d63a3a">Red</option>
+          <option value="#611474">Purpule</option>
+        </select>
+      </label>
+
+      <label class="notes-field">
+        Notes
+        <textarea id="event-notes" rows="2"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="submit-button">Add event</button>
+        <button type="button" id="cancel-button">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Opens when you click an event -->
+  <section id="event-details" class="event-details" hidden>
+    <div>
+      <h2 id="details-title"></h2>
+      <p id="details-when" class="details-when"></p>
+      <p id="details-notes" class="details-notes"></p>
+    </div>
+    <div class="details-actions">
+      <button type="button" id="edit-button">Edit</button>
+      <button type="button" id="delete-button">Delete</button>
+      <button type="button" id="close-details">Close</button>
+    </div>
+  </section>
+
+  <!-- app.js builds the day headings, the hour labels, and the day columns -->
+  <div id="calendar-scroll" class="calendar-scroll">
+    <div class="calendar-inner">
+      <div id="calendar-head" class="calendar-head"></div>
+      <div id="week-grid" class="calendar-body"></div>
+    </div>
+  </div>
+
+  <!-- Save and load events -->
+  <section class="toolbar">
+    <button type="button" id="save-button">Save</button>
+    <button type="button" id="connect-button">Connect CSV file</button>
+    <button type="button" id="export-button">Export CSV</button>
+    <button type="button" id="import-button">Import CSV</button>
+    <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+    <p id="file-message" class="file-message" aria-live="polite"></p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
